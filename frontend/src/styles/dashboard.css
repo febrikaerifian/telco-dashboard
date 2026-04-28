@@ -1,0 +1,469 @@
+/* ==============================
+   GLOBAL
+============================== */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: #071521;
+  color: #e6f1ff;
+}
+
+/* FULL WIDTH */
+.container,
+.container-fluid {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-top: 5px !important;
+  padding: 20px 30px;
+}
+
+/* ==============================
+   TITLE
+============================== */
+h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #00eaff;
+  font-weight: 600;
+}
+
+/* ==============================
+   LAYOUT
+============================== */
+
+/* ==============================
+   FILTER BAR (PRO)
+============================== */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+  align-items: end;
+}
+
+/* FILTER ITEM */
+.filter-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* LABEL */
+.filter-item label {
+  font-size: 11px;
+  margin-bottom: 6px;
+  color: #8fbcd4;
+}
+
+/* INPUT & SELECT */
+.filter-item input,
+.filter-item select {
+  background: #0b2239;
+  border: 1px solid #1e3a5c;
+  color: #e6f1ff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  min-width: 180px;
+  font-size: 13px;
+
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.filter-item input:hover,
+.filter-item select:hover {
+  border-color: #00eaff;
+}
+
+/* FOCUS */
+.filter-item input:focus,
+.filter-item select:focus {
+  outline: none;
+  border-color: #00eaff;
+  box-shadow: 0 0 8px rgba(0, 234, 255, 0.3);
+}
+
+/* ==============================
+   PANEL
+============================== */
+.panel {
+  background: linear-gradient(145deg, #0b2239, #081a2c);
+  border-radius: 14px;
+  padding: 18px;
+  flex: 1;
+  min-width: 350px;
+
+  box-shadow:
+    0 0 20px rgba(0, 234, 255, 0.06),
+    inset 0 0 6px rgba(255, 255, 255, 0.02);
+
+  transition: all 0.2s ease;
+}
+
+.panel:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 25px rgba(0, 234, 255, 0.1),
+    inset 0 0 6px rgba(255, 255, 255, 0.03);
+}
+
+/* PANEL TITLE */
+.panel h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #00eaff;
+}
+
+/* ==============================
+   KPI CARD
+============================== */
+.card {
+  background: linear-gradient(145deg, #0f2a44, #0b1f33);
+  border-radius: 12px;
+  padding: 16px;
+  flex: 1;
+  min-width: 200px;
+
+  box-shadow: 0 0 12px rgba(0, 234, 255, 0.05);
+}
+
+.card-title {
+  font-size: 12px;
+  color: #8fbcd4;
+}
+
+.card-value {
+  font-size: 26px;
+  font-weight: bold;
+  margin-top: 5px;
+  color: #00eaff;
+}
+
+/* ==============================
+   TABLE (PRO)
+============================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+/* HEADER */
+th {
+  text-align: left;
+  padding: 10px;
+  color: #00eaff;
+  font-weight: 500;
+  border-bottom: 1px solid #1e3a5c;
+  background: #081a2c;
+}
+
+/* BODY */
+td {
+  padding: 10px;
+  border-bottom: 1px solid #132c46;
+}
+
+/* ROW HOVER */
+tr:hover {
+  background: rgba(0, 234, 255, 0.05);
+}
+
+/* ==============================
+   SCROLL TABLE + STICKY HEADER
+============================== */
+.panel table {
+  display: block;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.panel table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.panel table thead,
+.panel table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* ==============================
+   SCROLLBAR (MODERN)
+============================== */
+.panel table::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel table::-webkit-scrollbar-thumb {
+  background: #00eaff;
+  border-radius: 10px;
+}
+
+.panel table::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 768px) {
+  .filter-item input,
+  .filter-item select {
+    min-width: 140px;
+  }
+
+  .panel {
+    min-width: 100%;
+  }
+}
+
+/* FLASH EFFECT */
+@keyframes flashUpdate {
+  0% {
+    box-shadow: 0 0 0px rgba(0, 234, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0px rgba(0, 234, 255, 0);
+  }
+}
+
+.flash {
+  animation: flashUpdate 0.8s ease;
+}
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Tambahkan sedikit noise atau gradasi yang lebih dalam */
+  background: radial-gradient(circle at center, #0e2a47 0%, #071521 100%);
+  overflow: hidden;
+}
+
+.login-card {
+  backdrop-filter: blur(20px); /* Blur sedikit ditingkatkan */
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.03); /* Lebih transparan */
+  
+  /* Border gradient agar terlihat seperti pantulan cahaya di ujung kaca */
+  border: 1px solid rgba(255, 255, 255, 0.125);
+  
+  padding: 40px; /* Ruang napas lebih lega */
+  border-radius: 24px;
+  width: 450px; /* Ukuran lebih proporsional */
+  
+  /* Glow efek yang lebih halus mengikuti warna brand info */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 
+              inset 0 0 20px rgba(255, 255, 255, 0.02);
+  
+  transition: transform 0.3s ease;
+}
+
+/* Mempercantik Input di dalam Card */
+.login-card .form-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+
+.login-card .form-control:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #0dcaf0; /* Warna info */
+  box-shadow: 0 0 15px rgba(13, 202, 240, 0.2);
+  color: #fff;
+}
+
+/* Mempercantik Button */
+.login-card .btn-info {
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.login-card .btn-info:hover {
+  box-shadow: 0 0 20px rgba(13, 202, 240, 0.5);
+  transform: translateY(-1px);
+}
+
+/* ==============================
+   SIDEBAR BASE
+============================== */
+.sidebar {
+  width: 70px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  background: linear-gradient(180deg, #071521, #0b2239);
+  backdrop-filter: blur(12px);
+
+  border-right: 1px solid rgba(0, 234, 255, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-top: 10px;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+/* EXPAND */
+.sidebar.expanded {
+  width: 200px;
+}
+
+/* ==============================
+   TOGGLE BUTTON
+============================== */
+.sidebar-toggle {
+  width: 40px;
+  height: 40px;
+  margin: 10px auto 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 10px;
+  background: rgba(0, 234, 255, 0.05);
+  border: 1px solid rgba(0, 234, 255, 0.2);
+
+  color: #00eaff;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(0, 234, 255, 0.15);
+  box-shadow: 0 0 12px rgba(0, 234, 255, 0.4);
+}
+
+/* ==============================
+   MENU ITEM
+============================== */
+.sidebar-item {
+  position: relative;
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 15px;
+  cursor: pointer;
+
+  color: #8fbcd4;
+  font-size: 14px;
+
+  transition: all 0.25s ease;
+}
+
+/* ICON */
+.sidebar-item i {
+  font-size: 18px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* LABEL */
+.label {
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+/* HIDE LABEL WHEN COLLAPSED */
+.sidebar.collapsed .label {
+  display: none;
+}
+
+/* ==============================
+   HOVER EFFECT (GLOSSY)
+============================== */
+.sidebar-item:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 234, 255, 0.1),
+    rgba(0, 234, 255, 0.02)
+  );
+
+  color: #00eaff;
+
+  box-shadow: inset 3px 0 0 #00eaff;
+}
+
+/* ==============================
+   ACTIVE MENU
+============================== */
+.sidebar-item.active {
+  color: #00eaff;
+  background: rgba(0, 234, 255, 0.08);
+
+  box-shadow:
+    inset 3px 0 0 #00eaff,
+    0 0 10px rgba(0, 234, 255, 0.2);
+}
+
+/* ==============================
+   TOOLTIP (POP MENU)
+============================== */
+.tooltip-menu {
+  position: absolute;
+  left: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background: #0b2239;
+  color: #00eaff;
+
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+
+  border: 1px solid rgba(0, 234, 255, 0.2);
+
+  transition: 0.2s;
+}
+
+/* SHOW TOOLTIP ONLY WHEN COLLAPSED */
+.sidebar.collapsed .sidebar-item:hover .tooltip-menu {
+  opacity: 1;
+  left: 75px;
+}
+
+/* ==============================
+   CONTENT SHIFT
+============================== */
+.content {
+  margin-left: 70px;
+  transition: 0.3s;
+}
+
+.sidebar.expanded ~ .content {
+  margin-left: 200px;
+}
+
+.glass-swal-popup {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
