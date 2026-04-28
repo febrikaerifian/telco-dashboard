@@ -14,15 +14,9 @@ export const criticalQuery = (filter) => {
     values.push(filter.endDate);
 
     conditions.push(`
-      DATE(
-        timestamp '1899-12-30'
-        + replace("First Occurred (NT)", ',', '.')::numeric * interval '1 day'
-      ) <= $${values.length}
+      first_ts::date <= $${values.length}
       AND
-      DATE(
-        timestamp '1899-12-30'
-        + replace("Last Occurred (NT)", ',', '.')::numeric * interval '1 day'
-      ) >= $${values.length - 1}
+      last_ts::date >= $${values.length - 1}
     `);
   }
 
@@ -39,7 +33,7 @@ export const criticalQuery = (filter) => {
             timestamp '1899-12-30' 
             + replace("Last Occurred (NT)", ',', '.')::numeric * interval '1 day' AS last_ts
         FROM "all".alarm a left join "sitelist".celllist_4g_master b
-        on b."towerid" = a."TID" where "Severity" = 'Critical')
+        on b."towerid" = a."TID" where "Severity" = 'Critical' )
         ${whereClause}
       ORDER BY status desc
     `,
