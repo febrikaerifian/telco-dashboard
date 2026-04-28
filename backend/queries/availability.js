@@ -40,10 +40,7 @@ export const availabilityQuery = (filter) => {
             + replace("Last Occurred (NT)", ',', '.')::numeric * interval '1 day' AS last_ts,"Clearance Status" as clearance
  FROM "all".alarm a join "all".dm_cell_hour_4g b
  on "MOEntity" = "CELL Name"
- and
- (timestamp '1899-12-30' 
-            + replace("First Occurred (NT)", ',', '.')::numeric * interval '1 day')::date = "date"
-            and "date" = '2026-04-21' --and "Tower_ID" = 'JAW-JB-IDM-1138'
+${whereClause}
 and  "4G_NAV_KPI(%)" < 95 and  "4G_NAV_KPI(%)" > 0 
 order by avail
     `,

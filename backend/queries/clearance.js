@@ -57,7 +57,7 @@ FROM (
             timestamp '1899-12-30' 
             + replace("Last Occurred (NT)", ',', '.')::numeric * interval '1 day' AS last_ts
         FROM "all".alarm a left join "sitelist".celllist_4g_master b
-        on b."towerid" = a."TID" --where cluster = 'H_32.73_CL24_Kota Bandung'
+        on b."towerid" = a."TID" ${whereClause}
     ) s
 ) t
 ORDER BY diff desc
